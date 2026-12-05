@@ -1,35 +1,37 @@
 package CoreEngine;
-
+import java.util.*;
 
 /**
  * BookDB 클래스의 설명을 작성하세요.
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320035 윤효준)
+ * @version (2026.12.05)
  */
 public class BookDB
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
-
+    private TreeSet<Book> bookDB;
+    
     /**
      * BookDB 클래스의 객체 생성자
      */
     public BookDB()
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        bookDB = new TreeSet<Book>((b1, b2) -> b1.getBookID().compareTo(b2.getBookID()));
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * search - 책 등록번호로 책을 검색하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param bookID 책 등록번호
+     * @return 검색한 책, 없으면 null
      */
-    public int sampleMethod(int y)
+    public Book search(String bookID)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        for(Book book : bookDB){
+            if(book.getBookID().equals(bookID)){
+                return book;
+            }
+        }
+        return null;
     }
 }
