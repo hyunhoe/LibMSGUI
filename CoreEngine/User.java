@@ -1,35 +1,56 @@
 package CoreEngine;
-
-
+import java.util.*;
 /**
- * User 클래스의 설명을 작성하세요.
+ * User 도서관 이용자의 정보를 관리하는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320030 권종빈)
+ * @version (2026/12/05)
  */
 public class User
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
+    private String stID;
+    private String name;
+    private ArrayList<Loan> loanData;
 
     /**
      * User 클래스의 객체 생성자
+     * 
+     * 
+     * 
      */
     public User()
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * getStID - priavte 필드인 학번을 반환하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @return stID 학번
      */
-    public int sampleMethod(int y)
+    public String getStID()
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        return stID;
     }
+
+    /**
+     * display - 이용자 학번과 이름을 출력하는 메소드
+     */
+    public void display()
+    {
+        System.out.println("학번 :" + stID);
+        System.out.println("이름 :" + name);
+    }
+
+    /**
+     * check - 이용자의 대출 가능 여부를 확인하는 메소드
+     *
+     * @return 대출 권수가 3권 미만이면 true, 3권 이상이면 false
+     */
+    public boolean check()
+    {
+        boolean resultUser = loanData.size() < 3;
+        return resultUser;
+    }
+
 }
