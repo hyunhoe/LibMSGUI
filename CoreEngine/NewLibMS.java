@@ -2,10 +2,10 @@ package CoreEngine;
 import java.util.*;
 
 /**
- * NewLibMS 클래스의 설명을 작성하세요.
+ * NewLibMS 도서관 관리 시스템의 메인 제어 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320023 이현회)
+ * @version (2026.12.05)
  */
 public class NewLibMS
 {
@@ -26,10 +26,11 @@ public class NewLibMS
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * 도서 대출 기능
+     * 이용자와 도서의 존재 여부 및 대출 가능 조건(도서 대출 중 여부, 이용자 최대 3권 제한)을 확인한 뒤 대출을 처리합니다.
+     * 
+     * @param stID 이용자 학번
+     * @param bookID 대출할 도서 등록번호
      */
     public void borrowBook(String stID, String bookID)
     {
