@@ -18,10 +18,7 @@ public class Book
      */
     public Book()
     {
-        this.title = title;
-        this.author = author;
-        this.bookID = bookID;
-        this.loanData = null;
+        
     }
 
     /**
