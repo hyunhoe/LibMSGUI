@@ -2,7 +2,7 @@ package CoreEngine;
 import java.util.*;
 
 /**
- * BookDB 클래스의 설명을 작성하세요.
+ * BookDB 책 정보를 저장하는 클래스
  *
  * @author (2023320035 윤효준)
  * @version (2026.12.05)

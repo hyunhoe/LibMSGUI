@@ -1,7 +1,7 @@
 package CoreEngine;
 
 /**
- * Book 클래스의 설명을 작성하세요.
+ * Book 책에 대한 클래스
  *
  * @author (2023320035 윤효준)
  * @version (2026.12.05)
@@ -18,10 +18,7 @@ public class Book
      */
     public Book()
     {
-        this.title = title;
-        this.author = author;
-        this.bookID = bookID;
-        this.loanData = null;
+        
     }
 
     /**
@@ -46,7 +43,7 @@ public class Book
     }
 
     /**
-     * getBookID - 사용자에 맞게 주석을 바꾸십시오.
+     * getBookID - private 필드인 책 등록번호를 반환하는 메소드
      *
      * @return 책 등록번호
      */
