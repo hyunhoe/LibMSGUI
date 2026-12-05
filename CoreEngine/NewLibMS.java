@@ -1,5 +1,5 @@
 package CoreEngine;
-
+import java.util.*;
 
 /**
  * NewLibMS 클래스의 설명을 작성하세요.
@@ -33,7 +33,43 @@ public class NewLibMS
      */
     public void borrowBook(String stID, String bookID)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(stID);
+
+        if (user == null) {
+            System.out.println("이용자를 찾을 수 없음!");
+            return;
+        } else if (book == null) {
+            System.out.println("책을 찾을 수 없음!");
+            return;
+        } else {
+            book.display();
+            user.display();
+        }
+
+        boolean resultBook = book.check();
+        boolean resultUser = user.check();
+
+        if ((resultBook == false) && (resultUser == false)) {
+            System.out.println("해당 책은 대출중! & 이용자는 3권까지만 대출 가능!");
+            return;
+        } else if ((resultBook == true) && (resultUser == false)) {
+            System.out.println("책 대출가능! & 이용자는 3권까지만 대출 가능!");
+            return;
+        } else if ((resultBook == false) && (resultUser == true)) {
+            System.out.println("해당 책은 대출중! & 이용자 대출 가능!");
+            return;
+        } else {
+            System.out.println("책 대출가능! & 이용자 대출 가능!");
+        }
+
+        Loan loan = new Loan(user, book);
+
+        System.out.println("\n=== 대출 확인증 ===");
+        loan.display();
+        loanDB.save(loan);
+
+        System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
+        System.out.println("===================");
     }
 }
