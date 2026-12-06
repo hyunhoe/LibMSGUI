@@ -35,6 +35,8 @@ public class MyListener implements ActionListener
             String stID = myPanel.myStID.getText();
             String name = myPanel.myName.getText();
             String bookID = myPanel.myBookID.getText();
+            String title = myPanel.myTitle.getText();
+            String author = myPanel.myAuthor.getText();
             
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
@@ -43,6 +45,10 @@ public class MyListener implements ActionListener
                     
                 case 1 : 
                     myPanel.myTA.append(newLibMS.registerUser(stID, name));
+                    break;
+                    
+                case 2 :
+                    myPanel.myTA.append(newLibMS.registerBook(bookID, title, author));
                     break;
             }
         }
