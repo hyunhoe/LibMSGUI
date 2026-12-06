@@ -1,6 +1,7 @@
 package FrameGUI;
 import javax.swing.*;
 import java.awt.event.*;
+import CoreEngine.NewLibMS;
 
 /**
  * MyListener 클래스의 설명을 작성하세요.
@@ -11,6 +12,7 @@ import java.awt.event.*;
 public class MyListener implements ActionListener
 {
     protected MyPanel myPanel;
+    protected NewLibMS newlibms;
     
     /**
      * MyFrame 클래스의 객체 생성자
@@ -18,6 +20,7 @@ public class MyListener implements ActionListener
     public MyListener(MyPanel myPanel)
     {
         this.myPanel = myPanel;
+        this.newlibms = newlibms;
     }
     
     /**
@@ -34,7 +37,8 @@ public class MyListener implements ActionListener
             
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
-                    myPanel.myTA.append("학번" + stID + "의 이용자가 등록번호" + bookID + "의 책을 대출했습니다.");
+                    newlibms.borrowBook(stID, bookID);
+                    myPanel.myTA.append(NewLibMS.borrowBook());
             }
         }
         else if(e.getSource() == myPanel.clear){
