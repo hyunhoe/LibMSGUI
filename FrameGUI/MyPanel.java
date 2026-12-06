@@ -37,10 +37,6 @@ public class MyPanel extends JPanel
         
         String[] items = {"대출"};
         
-        run = new JButton("실행");
-        clear = new JButton("Clear");
-        
-        
         myCB = new JComboBox<String>(items);
         top.add(new JLabel("선택"));
         top.add(myCB);
