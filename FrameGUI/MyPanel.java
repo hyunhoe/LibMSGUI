@@ -15,9 +15,6 @@ public class MyPanel extends JPanel
     public MyPanel()
     {
         String[] items = {"대출"};
-        JList myList = new JList<String>();
-        myList.setListData(items);
-        this.add(myList);
         
         JComboBox myCB = new JComboBox<String>(items);
         this.add(myCB);

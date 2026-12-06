@@ -9,6 +9,6 @@ import FrameGUI.*;
 public class MyApp
 {
     public static void main(String[] args){
-        new MyFrame();
+        MyFrame myFrame = new MyFrame();
     }
 }
