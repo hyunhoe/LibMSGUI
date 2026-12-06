@@ -52,7 +52,7 @@ public class NewLibMS
      */
     public String registerBook(String title, String author) {
         // 1. 자동 도서 등록번호 발급
-        String generatedBookID = bookDB.generateBookID();
+        String generatedBookID = bookDB.getGenerateBookID();
         // 2. 신규 도서 객체 생성 및 DB 저장
         Book newBook = new Book(title, author, generatedBookID);
         bookDB.save(newBook);
