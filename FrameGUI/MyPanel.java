@@ -41,8 +41,8 @@ public class MyPanel extends JPanel
         top.add(new JLabel("선택"));
         top.add(myCB);
         
-        JButton run = new JButton("실행");
-        JButton clear = new JButton("Clear");
+        run = new JButton("실행");
+        clear = new JButton("Clear");
         
         top.add(run);
         top.add(clear);
