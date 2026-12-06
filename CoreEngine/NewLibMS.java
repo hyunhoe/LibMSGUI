@@ -16,7 +16,7 @@ public class NewLibMS
 
     /**
      * NewLibMS 클래스의 객체 생성자
-     */
+     */  
     public NewLibMS()
     {
         this.name = "NewLibMS System";
