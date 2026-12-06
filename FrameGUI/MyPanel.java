@@ -1,5 +1,6 @@
 package FrameGUI;
 import javax.swing.*;
+import java.awt.*;
 
 /**
  * MyPanel 클래스의 설명을 작성하세요.
@@ -14,7 +15,21 @@ public class MyPanel extends JPanel
      */
     public MyPanel()
     {
+        this.setBackground(Color.GRAY);
+        
+        JTextField mystID = new JTextField(20);
+        this.add(new JLabel("이용자 학번 : "));
+        this.add(mystID);
+        
+        JTextField mybookID = new JTextField(20);
+        this.add(new JLabel("책 등록번호 : "));
+        this.add(mybookID);
+        
         String[] items = {"대출"};
+        
+        JButton Run = new JButton("실행");
+        JButton Clear = new JButton("Clear");
+        
         
         JComboBox myCB = new JComboBox<String>(items);
         this.add(myCB);
