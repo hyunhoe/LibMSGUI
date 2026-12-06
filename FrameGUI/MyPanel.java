@@ -13,6 +13,8 @@ public class MyPanel extends JPanel
     protected JTextField myStID;
     protected JTextField myName;
     protected JTextField myBookID;
+    protected JTextField myTitle;
+    protected JTextField myAuthor;
     protected JComboBox<String> myCB;
     protected JButton run;
     protected JButton clear;
@@ -41,7 +43,15 @@ public class MyPanel extends JPanel
         top.add(new JLabel("책 등록번호 : "));
         top.add(myBookID);
         
-        String[] items = {"대출", "이용자 등록"};
+        myTitle = new JTextField(20);
+        top.add(new JLabel("책 제목 : "));
+        top.add(myTitle);
+        
+        myAuthor = new JTextField(20);
+        top.add(new JLabel("책 저자 : "));
+        top.add(myAuthor);
+        
+        String[] items = {"대출", "이용자 등록", "책 등록"};
         
         myCB = new JComboBox<String>(items);
         top.add(new JLabel("선택"));
