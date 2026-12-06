@@ -34,11 +34,8 @@ public class Loan
     /**
      * display - 대출 정보를 화면에 출력하는 메소드
      */
-    public void display()
+    public String display()
     {
-        borrower.display();
-        borrowedBook.display();
-        System.out.print("대출일시 : " + loanDate);
-        System.out.print("반납기한 : " + dueDate);
+        return (borrower.display() + "\n" + borrowedBook.display() + "\n" + "대출일시 : " + loanDate + "\n" + "반납기한 : " + dueDate);
     }
 }

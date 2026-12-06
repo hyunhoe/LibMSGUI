@@ -24,11 +24,9 @@ public class Book
     /**
      * display - 책 정보를 화면에 출력하는 메소드
      */
-    public void display()
+    public String display()
     {
-        System.out.println("책 제목: " + title);
-        System.out.println("저자: " + author);
-        System.out.println("책 등록번호: " + bookID);
+        return ("책 제목: " + title + "\n" + "저자: " + author + "\n" + "책 등록번호: " + bookID);
     }
 
     /**

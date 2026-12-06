@@ -36,10 +36,9 @@ public class User
     /**
      * display - 이용자 학번과 이름을 출력하는 메소드
      */
-    public void display()
+    public String display()
     {
-        System.out.println("학번 :" + stID);
-        System.out.println("이름 :" + name);
+        return ("학번 :" + stID + "\n" + "이름 :" + name);
     }
 
     /**
@@ -52,5 +51,4 @@ public class User
         boolean resultUser = loanData.size() < 3;
         return resultUser;
     }
-
 }
