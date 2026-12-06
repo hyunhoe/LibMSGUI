@@ -34,6 +34,6 @@ public class Return
      */
     public String display()
     {
-        return ("대출일시: " + loanDate + "/n반납일시: " + returnDate + "\n학번: " + stID + "\n책ID: " + bookID);                 //책 등록번호 출력
+        return ("대출일시: " + loanDate + "\n반납일시: " + returnDate + "\n학번: " + stID + "\n책ID: " + bookID);                 //책 등록번호 출력
     }
 }

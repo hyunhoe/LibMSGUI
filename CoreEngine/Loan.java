@@ -13,7 +13,7 @@ public class Loan
     private LocalDate dueDate;
     private User borrower;
     private Book borrowedBook;
-    
+
     /**
      * Loan 클래스의 객체 생성자
      * 
@@ -26,7 +26,7 @@ public class Loan
         this.dueDate = loanDate.plusDays(14);
         this.borrower = user;
         this.borrowedBook = book;
-        
+
         user.loanData.add(this);
         book.loanData = this;
     }
@@ -37,5 +37,39 @@ public class Loan
     public String display()
     {
         return (borrower.display() + "\n" + borrowedBook.display() + "\n" + "대출일시 : " + loanDate + "\n" + "반납기한 : " + dueDate);
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public User findUser()
+    {
+        return borrower;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void deleteLink()
+    {
+        this.borrower = null;
+        this.borrowedBook = null;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public LocalDate getLoanDate()
+    {
+        return loanDate;
     }
 }
