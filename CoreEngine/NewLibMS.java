@@ -26,7 +26,7 @@ public class NewLibMS
         this.loanDB = new LoanDB();
         this.returnDB = new ReturnDB();
     }
-    
+
     /**
      * 신규 회원 가입 기능
      * 중복 학번 여부를 확인한 후 신규 이용자를 생성하여 UserDB에 저장합니다.
@@ -46,7 +46,7 @@ public class NewLibMS
         userDB.save(newUser);
         return (name + " 이용자가 성공적으로 등록되었습니다.\n");
     }
-    
+
     /**
      * 신규 책 등록 기능
      * BookDB에서 자동으로 도서 등록번호를 발급받아 신규 도서를 생성하고 저장합니다.
@@ -64,7 +64,7 @@ public class NewLibMS
         bookDB.save(newBook);
         return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")\n");
     }
-    
+
     /**
      * 도서 대출 기능
      * 이용자와 도서의 존재 여부 및 대출 가능 조건(도서 대출 중 여부, 이용자 최대 3권 제한)을 확인한 뒤 대출을 처리합니다.
@@ -77,7 +77,7 @@ public class NewLibMS
     public String borrowBook(String stID, String bookID)
     {
         String output = "";
-        
+
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
 
@@ -111,10 +111,10 @@ public class NewLibMS
 
         output += "현재 총 대출 권수: " + user.loanData.size() + "권" + "\n";
         output += "===================\n";
-        
+
         return output;
     }
-    
+
     /**
      * 도서 반납 기능
      * 도서의 존재 여부 및 현재 대출 중 상태를 확인한 뒤, 기존 대출 객체의 링크를 모두 해제하고 반납 기록을 생성·저장합니다.
@@ -126,7 +126,7 @@ public class NewLibMS
     public String returnBook(String bookID)
     {
         String output = "";
-        
+
         // 1. 책 검색 및 1차 alt(존재 여부 확인)
         Book book = bookDB.search(bookID);
 
@@ -165,7 +165,18 @@ public class NewLibMS
         output += "===================/n";
         // 11. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);       
-        
+
         return output;
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public String displayBooksOnLoan()
+    {
+        return bookDB.displayBooksOnLoan();
     }
 }

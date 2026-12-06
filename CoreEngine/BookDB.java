@@ -57,4 +57,34 @@ public class BookDB
         bookDB.add(book);
     }
 
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public String displayBooksOnLoan()
+    {
+        String output = "";
+        boolean anyBooksOnLoan = false;
+        
+        Iterator<Book> it = bookDB.iterator();
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean resultBook = book.check();
+            if(resultBook == false){
+                    output += book.display();
+                    output += "\n";
+                    anyBooksOnLoan = true;
+            }
+        }
+        
+        if(anyBooksOnLoan == false){
+            return "[ 대출 중인 책이 존재하지 않습니다 ]";
+        }
+        else{
+            output += "[ 대출 중인 책 모두 출력 완료 ]";
+            return output;
+        }
+    }
 }
