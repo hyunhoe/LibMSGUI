@@ -39,6 +39,15 @@ public class MyPanel extends JPanel
         top.add(new JLabel("선택"));
         top.add(myCB);
         
+        JButton run = new JButton("실행");
+        JButton clear = new JButton("Clear");
+        top.add(run);
+        top.add(clear);
+        
+        JTextArea myTA = new JTextArea();
+        JScrollPane scrollTA = new JScrollPane(myTA);
+        this.add(scrollTA);
+        
         this.add(top, BorderLayout.NORTH);
         
         MyListener listener = new MyListener();
