@@ -32,17 +32,15 @@ public class NewLibMS
      * @param stID 이용자 학번
      * @param bookID 대출할 도서 등록번호
      */
-    public void borrowBook(String stID, String bookID)
+    public String borrowBook(String stID, String bookID)
     {
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
 
         if (user == null) {
-            System.out.println("이용자를 찾을 수 없음!");
-            return;
+            return "이용자를 찾을 수 없음!\n";
         } else if (book == null) {
-            System.out.println("책을 찾을 수 없음!");
-            return;
+            return"책을 찾을 수 없음!\n";
         } else {
             book.display();
             user.display();
@@ -52,21 +50,18 @@ public class NewLibMS
         boolean resultUser = user.check();
 
         if ((resultBook == false) && (resultUser == false)) {
-            System.out.println("해당 책은 대출중! & 이용자는 3권까지만 대출 가능!");
-            return;
+            return"해당 책은 대출중! & 이용자는 3권까지만 대출 가능!\n";
         } else if ((resultBook == true) && (resultUser == false)) {
-            System.out.println("책 대출가능! & 이용자는 3권까지만 대출 가능!");
-            return;
+            return"책 대출가능! & 이용자는 3권까지만 대출 가능!\n";
         } else if ((resultBook == false) && (resultUser == true)) {
-            System.out.println("해당 책은 대출중! & 이용자 대출 가능!");
-            return;
+            return"해당 책은 대출중! & 이용자 대출 가능!\n";
         } else {
-            System.out.println("책 대출가능! & 이용자 대출 가능!");
+            return "책 대출가능! & 이용자 대출 가능!\n";
         }
 
         Loan loan = new Loan(user, book);
 
-        System.out.println("\n=== 대출 확인증 ===");
+        System.out.println("\n=== 대출 확인증 ===\n");
         loan.display();
         loanDB.save(loan);
 
