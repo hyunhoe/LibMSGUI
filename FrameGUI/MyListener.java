@@ -12,7 +12,7 @@ import CoreEngine.NewLibMS;
 public class MyListener implements ActionListener
 {
     protected MyPanel myPanel;
-    protected NewLibMS newlibms;
+    protected NewLibMS newLibMS;
     
     /**
      * MyFrame 클래스의 객체 생성자
@@ -20,7 +20,7 @@ public class MyListener implements ActionListener
     public MyListener(MyPanel myPanel)
     {
         this.myPanel = myPanel;
-        this.newlibms = newlibms;
+        this.newLibMS = new NewLibMS();
     }
     
     /**
@@ -33,11 +33,17 @@ public class MyListener implements ActionListener
     {
         if(e.getSource() == myPanel.run){
             String stID = myPanel.myStID.getText();
+            String name = myPanel.myName.getText();
             String bookID = myPanel.myBookID.getText();
             
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
-                    myPanel.myTA.append(newlibms.borrowBook(stID, bookID));
+                    myPanel.myTA.append(newLibMS.borrowBook(stID, bookID));
+                    break;
+                    
+                case 1 : 
+                    myPanel.myTA.append(newLibMS.registerUser(stID, name));
+                    break;
             }
         }
         else if(e.getSource() == myPanel.clear){

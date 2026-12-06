@@ -10,6 +10,7 @@ import java.util.*;
 public class BookDB
 {
     private TreeSet<Book> bookDB;
+    private int nextID;
 
     /**
      * BookDB 클래스의 객체 생성자
@@ -17,6 +18,17 @@ public class BookDB
     public BookDB()
     {
         bookDB = new TreeSet<Book>((b1, b2) -> b1.getBookID().compareTo(b2.getBookID()));
+        this.nextID = 1;
+    }
+
+    /**
+     * getGenerateBookID - 새로운 책 등록번호를 자동으로 생성해주는 메소드
+     * 
+     * @return 자동 생성된 책 등록번호
+     */
+    public String getGenerateBookID()
+    {
+        return String.format("B%06d", nextID++);
     }
 
     /**
