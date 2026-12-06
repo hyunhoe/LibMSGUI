@@ -34,6 +34,8 @@ public class NewLibMS
      */
     public String borrowBook(String stID, String bookID)
     {
+        String output = "";
+        
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
 
@@ -42,30 +44,32 @@ public class NewLibMS
         } else if (book == null) {
             return"책을 찾을 수 없음!\n";
         } else {
-            book.display();
-            user.display();
+            output += book.display();
+            output += user.display();
         }
 
         boolean resultBook = book.check();
         boolean resultUser = user.check();
 
         if ((resultBook == false) && (resultUser == false)) {
-            return"해당 책은 대출중! & 이용자는 3권까지만 대출 가능!\n";
+            return output += "해당 책은 대출중! & 이용자는 3권까지만 대출 가능!\n";
         } else if ((resultBook == true) && (resultUser == false)) {
-            return"책 대출가능! & 이용자는 3권까지만 대출 가능!\n";
+            return output += "책 대출가능! & 이용자는 3권까지만 대출 가능!\n";
         } else if ((resultBook == false) && (resultUser == true)) {
-            return"해당 책은 대출중! & 이용자 대출 가능!\n";
+            return output += "해당 책은 대출중! & 이용자 대출 가능!\n";
         } else {
-            return "책 대출가능! & 이용자 대출 가능!\n";
+            output += "책 대출가능! & 이용자 대출 가능!\n";
         }
 
         Loan loan = new Loan(user, book);
 
-        System.out.println("\n=== 대출 확인증 ===\n");
-        loan.display();
+        output += "\n=== 대출 확인증 ===\n";
+        output += loan.display();
         loanDB.save(loan);
 
-        System.out.println("현재 총 대출 권수: " + user.loanData.size() + "권");
-        System.out.println("===================");
+        output += "현재 총 대출 권수: " + user.loanData.size() + "권";
+        output += "===================\n";
+        
+        return output;
     }
 }
