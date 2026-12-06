@@ -31,6 +31,8 @@ public class NewLibMS
      * 
      * @param stID 이용자 학번
      * @param name 이용자 이름
+     * 
+     * @return name + " 이용자가 성공적으로 등록되었습니다.\n" 
      */
     public String registerUser(String stID, String name) {
         // 1. 학번 중복 확인
@@ -49,6 +51,8 @@ public class NewLibMS
      * 
      * @param title 책 제목
      * @param author 저자
+     * 
+     * @return "도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")"
      */
     public String registerBook(String title, String author) {
         // 1. 자동 도서 등록번호 발급
@@ -65,6 +69,8 @@ public class NewLibMS
      * 
      * @param stID 이용자 학번
      * @param bookID 대출할 도서 등록번호
+     * 
+     * @return output GUI에 화면에 표시할 문자열
      */
     public String borrowBook(String stID, String bookID)
     {
@@ -103,6 +109,60 @@ public class NewLibMS
 
         output += "현재 총 대출 권수: " + user.loanData.size() + "권";
         output += "===================\n";
+        
+        return output;
+    }
+    
+    /**
+     * 도서 반납 기능
+     * 도서의 존재 여부 및 현재 대출 중 상태를 확인한 뒤, 기존 대출 객체의 링크를 모두 해제하고 반납 기록을 생성·저장합니다.
+     *
+     * @param bookID 반납하려는 도서의 등록번호
+     * 
+     * @return output GUI에 화면에 표시할 문자열
+     */
+    public String returnBook(String bookID)
+    {
+        String output = "";
+        
+        // 1. 책 검색 및 1차 alt(존재 여부 확인)
+        Book book = bookDB.search(bookID);
+
+        if (book == null) {
+            return "책을 찾을 수 없음!";
+        } else {
+            output += book.display();
+        }
+
+        // 2. 반납 가능 여부 확인 및 2차 alt(대출 중 상태 확인)
+        boolean resultBook = book.check();
+        if (resultBook == true) {
+            return "대출 중이 아닌 책, 책 반납 불가능!";
+        } else {
+            output += "책 반납 가능!";
+        }
+
+        // 3. Book 객체와 링크된 기존 Loan 객체 조회
+        Loan temporaryLoan = book.findLoan();
+        // 4. Loan 객체와 링크된 대출자(User) 객체 조회
+        User user = temporaryLoan.findUser();
+        // 5. Book 객체의 Loan 링크 해제
+        book.deleteLink();
+        // 6. Loan 객체 내부 User와 Book을 null로 초기화하여 링크 해제
+        temporaryLoan.deleteLink();
+        // 7. User 객체의 대출 목록에서 해당 Loan 링크 해제
+        user.deleteLink(temporaryLoan);
+        // 8. LoanDB에서 완료된 Loan 객체 삭제
+        loanDB.removeLoan(temporaryLoan);
+        // 9. 반납 기록(Return) 객체 생성
+        Return returnRecord = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
+        // 10. 반납 확인증(반납 정보) 및 잔여 대출 권수 출력
+        output += "\n=== 반납 확인증 ===\n";
+        output += returnRecord.display();
+        output += "현재 총 대출 권수: " + user.loanData.size() + "권/n";
+        output += "===================/n";
+        // 11. 반납 기록을 ReturnDB에 저장
+        returnDB.save(returnRecord);       
         
         return output;
     }

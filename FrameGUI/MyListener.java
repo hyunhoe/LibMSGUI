@@ -48,7 +48,7 @@ public class MyListener implements ActionListener
                     break;
                     
                 case 2 :
-                    myPanel.myTA.append(newLibMS.registerBook(bookID, title, author));
+                    myPanel.myTA.append(newLibMS.registerBook(title, author));
                     break;
             }
         }

@@ -29,7 +29,7 @@ public class MyPanel extends JPanel
         this.setBackground(Color.GRAY);
         this.setLayout(new BorderLayout());
         
-        JPanel top = new JPanel(new GridLayout(5, 2, 5, 5));
+        JPanel top = new JPanel(new GridLayout(7, 2, 5, 5));
         
         myStID = new JTextField(20);
         top.add(new JLabel("이용자 학번 : "));
