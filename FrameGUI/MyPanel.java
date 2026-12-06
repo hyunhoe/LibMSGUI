@@ -11,11 +11,13 @@ import java.awt.*;
 public class MyPanel extends JPanel
 {
     protected JTextField myStID;
+    protected JTextField myName;
     protected JTextField myBookID;
     protected JComboBox<String> myCB;
     protected JButton run;
     protected JButton clear;
     protected JTextArea myTA;
+    
     
     /**
      * MyPanel 클래스의 객체 생성자
@@ -25,17 +27,21 @@ public class MyPanel extends JPanel
         this.setBackground(Color.GRAY);
         this.setLayout(new BorderLayout());
         
-        JPanel top = new JPanel(new GridLayout(4, 2, 5, 5));
+        JPanel top = new JPanel(new GridLayout(5, 2, 5, 5));
         
         myStID = new JTextField(20);
         top.add(new JLabel("이용자 학번 : "));
         top.add(myStID);
         
+        myName = new JTextField(20);
+        top.add(new JLabel("이용자 이름 : "));
+        top.add(myName);
+        
         myBookID = new JTextField(20);
         top.add(new JLabel("책 등록번호 : "));
         top.add(myBookID);
         
-        String[] items = {"대출"};
+        String[] items = {"대출", "이용자 등록"};
         
         myCB = new JComboBox<String>(items);
         top.add(new JLabel("선택"));
