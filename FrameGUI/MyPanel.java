@@ -10,8 +10,8 @@ import java.awt.*;
  */
 public class MyPanel extends JPanel
 {
-    protected JTextField mystID;
-    protected JTextField mybookID;
+    protected JTextField myStID;
+    protected JTextField myBookID;
     protected JComboBox<String> myCB;
     protected JButton run;
     protected JButton clear;
@@ -27,13 +27,13 @@ public class MyPanel extends JPanel
         
         JPanel top = new JPanel(new GridLayout(4, 2, 5, 5));
         
-        mystID = new JTextField(20);
+        myStID = new JTextField(20);
         top.add(new JLabel("이용자 학번 : "));
-        top.add(mystID);
+        top.add(myStID);
         
-        mybookID = new JTextField(20);
+        myBookID = new JTextField(20);
         top.add(new JLabel("책 등록번호 : "));
-        top.add(mybookID);
+        top.add(myBookID);
         
         String[] items = {"대출"};
         
@@ -57,7 +57,7 @@ public class MyPanel extends JPanel
         
         this.add(top, BorderLayout.NORTH);
         
-        MyListener listener = new MyListener();
+        MyListener listener = new MyListener(this);
         run.addActionListener(listener);
         clear.addActionListener(listener);
     }

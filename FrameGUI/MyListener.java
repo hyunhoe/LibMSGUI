@@ -10,24 +10,14 @@ import java.awt.event.*;
  */
 public class MyListener implements ActionListener
 {
-    private JTextField myStID;
-    private JTextField myBookID;
-    private JComboBox<String> myCB;
-    private JTextArea myTA;
-    private JButton run;
-    private JButton clear;
+    protected MyPanel myPanel;
     
     /**
      * MyFrame 클래스의 객체 생성자
      */
-    public MyListener(JTextField myStID, JTextField myBookID, JComboBox<String> myCB, JTextArea myTA, JButton run, JButton clear)
+    public MyListener(MyPanel myPanel)
     {
-        this.myStID = myStID;
-        this.myBookID = myBookID;
-        this.myCB = myCB;
-        this.myTA = myTA;
-        this.run = run;
-        this.clear = clear;
+        this.myPanel = myPanel;
     }
     
     /**
@@ -38,17 +28,17 @@ public class MyListener implements ActionListener
      */
     public void actionPerformed(ActionEvent e)
     {
-        if(e.getSource() == run){
-            String stID = myStID.getText();
-            String bookID = myBookID.getText();
+        if(e.getSource() == myPanel.run){
+            String stID = myPanel.myStID.getText();
+            String bookID = myPanel.myBookID.getText();
             
-            switch(myCB.getSelectedIndex()){
+            switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
-                    myTA.append("학번" + stID + "의 이용자가 등록번호" + bookID + "의 책을 대출했습니다.");
+                    myPanel.myTA.append("학번" + stID + "의 이용자가 등록번호" + bookID + "의 책을 대출했습니다.");
             }
         }
-        else if(e.getSource() == clear){
-            myTA.setText("");
+        else if(e.getSource() == myPanel.clear){
+            myPanel.myTA.setText("");
         }
     }
 }
