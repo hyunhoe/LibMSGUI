@@ -36,7 +36,7 @@ public class Loan
      */
     public String display()
     {
-        return (borrower.display() + "\n" + borrowedBook.display() + "\n" + "대출일시 : " + loanDate + "\n" + "반납기한 : " + dueDate);
+        return (borrower.display() + "\n" + borrowedBook.display() + "\n" + "대출일시 : " + loanDate + "\n" + "반납기한 : " + dueDate) + "\n";
     }
 
     /**

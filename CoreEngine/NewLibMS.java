@@ -13,6 +13,7 @@ public class NewLibMS
     private UserDB userDB;
     private BookDB bookDB;
     private LoanDB loanDB;
+    private ReturnDB returnDB;
 
     /**
      * NewLibMS 클래스의 객체 생성자
@@ -23,6 +24,7 @@ public class NewLibMS
         this.userDB = new UserDB();
         this.bookDB = new BookDB();
         this.loanDB = new LoanDB();
+        this.returnDB = new ReturnDB();
     }
     
     /**
@@ -60,7 +62,7 @@ public class NewLibMS
         // 2. 신규 도서 객체 생성 및 DB 저장
         Book newBook = new Book(title, author, generatedBookID);
         bookDB.save(newBook);
-        return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")");
+        return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")\n");
     }
     
     /**
@@ -84,8 +86,8 @@ public class NewLibMS
         } else if (book == null) {
             return"책을 찾을 수 없음!\n";
         } else {
-            output += book.display();
-            output += user.display();
+            output += book.display() + "\n";
+            output += user.display() + "\n";
         }
 
         boolean resultBook = book.check();
@@ -107,7 +109,7 @@ public class NewLibMS
         output += loan.display();
         loanDB.save(loan);
 
-        output += "현재 총 대출 권수: " + user.loanData.size() + "권";
+        output += "현재 총 대출 권수: " + user.loanData.size() + "권" + "\n";
         output += "===================\n";
         
         return output;
