@@ -16,9 +16,12 @@ public class Book
     /**
      * Book 클래스의 객체 생성자
      */
-    public Book()
+    public Book(String title, String author, String bookID)
     {
-        
+        this.title = title;
+        this.author = author;
+        this.bookID = bookID;
+        this.loanData = null;
     }
 
     /**

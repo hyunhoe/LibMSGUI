@@ -10,7 +10,7 @@ import java.util.*;
 public class BookDB
 {
     private TreeSet<Book> bookDB;
-    
+
     /**
      * BookDB 클래스의 객체 생성자
      */
@@ -34,4 +34,15 @@ public class BookDB
         }
         return null;
     }
+
+    /**
+     * save - 신규 책을 목록에 저장하는 메소드
+     *
+     * @param book 저장한 책 객체
+     */
+    public void save(Book book)
+    {
+        bookDB.add(book);
+    }
+
 }
