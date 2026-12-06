@@ -44,6 +44,22 @@ public class NewLibMS
     }
     
     /**
+     * 신규 책 등록 기능
+     * BookDB에서 자동으로 도서 등록번호를 발급받아 신규 도서를 생성하고 저장합니다.
+     * 
+     * @param title 책 제목
+     * @param author 저자
+     */
+    public void registerBook(String title, String author) {
+        // 1. 자동 도서 등록번호 발급
+        String generatedBookID = bookDB.generateBookID();
+        // 2. 신규 도서 객체 생성 및 DB 저장
+        Book newBook = new Book(title, author, generatedBookID);
+        bookDB.save(newBook);
+        return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")");
+    }
+    
+    /**
      * 도서 대출 기능
      * 이용자와 도서의 존재 여부 및 대출 가능 조건(도서 대출 중 여부, 이용자 최대 3권 제한)을 확인한 뒤 대출을 처리합니다.
      * 
