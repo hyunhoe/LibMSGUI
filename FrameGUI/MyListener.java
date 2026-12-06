@@ -58,6 +58,10 @@ public class MyListener implements ActionListener
                 case 4 :
                     myPanel.myTA.append(newLibMS.displayBooksOnLoan());
                     break;
+                    
+                case 5 : 
+                    myPanel.myTA.append(newLibMS.displayBooksForLoan());
+                    break;
             }
         }
         else if(e.getSource() == myPanel.clear){

@@ -51,7 +51,7 @@ public class MyPanel extends JPanel
         top.add(new JLabel("책 저자 : "));
         top.add(myAuthor);
         
-        String[] items = {"대출", "이용자 등록", "책 등록", "반납", "대출 중인 책 출력"};
+        String[] items = {"대출", "이용자 등록", "책 등록", "반납", "대출 중인 책 출력", "대출 가능한 책 출력"};
         
         myCB = new JComboBox<String>(items);
         top.add(new JLabel("선택"));
