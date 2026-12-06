@@ -17,13 +17,17 @@ public class MyPanel extends JPanel
     {
         this.setBackground(Color.GRAY);
         
+        this.setLayout(new BorderLayout());
+        
+        JPanel top = new JPanel(new GridLayout(4, 2, 5, 5));
+        
         JTextField mystID = new JTextField(20);
-        this.add(new JLabel("이용자 학번 : "));
-        this.add(mystID);
+        top.add(new JLabel("이용자 학번 : "));
+        top.add(mystID);
         
         JTextField mybookID = new JTextField(20);
-        this.add(new JLabel("책 등록번호 : "));
-        this.add(mybookID);
+        top.add(new JLabel("책 등록번호 : "));
+        top.add(mybookID);
         
         String[] items = {"대출"};
         
@@ -32,7 +36,10 @@ public class MyPanel extends JPanel
         
         
         JComboBox myCB = new JComboBox<String>(items);
-        this.add(myCB);
+        top.add(new JLabel("선택"));
+        top.add(myCB);
+        
+        this.add(top, BorderLayout.NORTH);
         
         MyListener listener = new MyListener();
         myCB.addActionListener(listener);
