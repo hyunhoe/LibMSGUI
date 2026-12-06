@@ -15,12 +15,14 @@ public class User
     /**
      * User 클래스의 객체 생성자
      * 
-     * 
-     * 
+     * @param stID
+     * @param name
      */
-    public User()
+    public User(String stID, String name)
     {
-        
+        this.stID = stID;
+        this.name = name;
+        this.loanData = new ArrayList<Loan>();
     }
 
     /**
