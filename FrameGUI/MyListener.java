@@ -37,8 +37,7 @@ public class MyListener implements ActionListener
             
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
-                    newlibms.borrowBook(stID, bookID);
-                    myPanel.myTA.append(NewLibMS.borrowBook());
+                    myPanel.myTA.append(newlibms.borrowBook(stID, bookID));
             }
         }
         else if(e.getSource() == myPanel.clear){
