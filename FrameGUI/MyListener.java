@@ -53,6 +53,7 @@ public class MyListener implements ActionListener
                     
                 case 3 : 
                     myPanel.myTA.append(newLibMS.returnBook(bookID));
+                    break;
             }
         }
         else if(e.getSource() == myPanel.clear){
