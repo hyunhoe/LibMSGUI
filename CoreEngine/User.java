@@ -10,7 +10,7 @@ public class User
 {
     private String stID;
     private String name;
-    private ArrayList<Loan> loanData;
+    ArrayList<Loan> loanData;
 
     /**
      * User 클래스의 객체 생성자
