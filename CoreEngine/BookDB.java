@@ -79,10 +79,10 @@ public class BookDB
         }
         
         if(anyBooksOnLoan == false){
-            return "[ 대출 중인 책이 존재하지 않습니다 ]";
+            return "[ 대출 중인 책이 존재하지 않습니다 ]\n";
         }
         else{
-            output += "[ 대출 중인 책 모두 출력 완료 ]";
+            output += "[ 대출 중인 책 모두 출력 완료 ]\n";
             return output;
         }
     }
@@ -109,10 +109,10 @@ public class BookDB
         }
         
         if(anyBooksForLoan == false){
-            return "[ 대출 가능한 책이 존재하지 않습니다 ]";
+            return "[ 대출 가능한 책이 존재하지 않습니다 ]\n";
         }
         else{
-            output += "[ 대출 가능한 책 모두 출력 완료 ]";
+            output += "[ 대출 가능한 책 모두 출력 완료 ]\n";
             return output;
         }
     }

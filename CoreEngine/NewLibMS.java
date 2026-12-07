@@ -139,9 +139,9 @@ public class NewLibMS
         // 2. 반납 가능 여부 확인 및 2차 alt(대출 중 상태 확인)
         boolean resultBook = book.check();
         if (resultBook == true) {
-            return "대출 중이 아닌 책, 책 반납 불가능!";
+            return "대출 중이 아닌 책, 책 반납 불가능!\n";
         } else {
-            output += "책 반납 가능!";
+            output += "책 반납 가능!\n";
         }
 
         // 3. Book 객체와 링크된 기존 Loan 객체 조회
@@ -161,8 +161,8 @@ public class NewLibMS
         // 10. 반납 확인증(반납 정보) 및 잔여 대출 권수 출력
         output += "\n=== 반납 확인증 ===\n";
         output += returnRecord.display();
-        output += "현재 총 대출 권수: " + user.loanData.size() + "권/n";
-        output += "===================/n";
+        output += "현재 총 대출 권수: " + user.loanData.size() + "권\n";
+        output += "===================\n";
         // 11. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);       
 

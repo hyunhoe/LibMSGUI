@@ -42,7 +42,7 @@ public class User
      */
     public String display()
     {
-        return ("학번 :" + stID + "\n" + "이름 :" + name);
+        return ("학번 :" + stID + "\n" + "이름 :" + name + "\n");
     }
 
     /**

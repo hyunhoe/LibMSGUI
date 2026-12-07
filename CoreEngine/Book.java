@@ -34,7 +34,7 @@ public class Book
      */
     public String display()
     {
-        return ("책 제목: " + title + "\n" + "저자: " + author + "\n" + "책 등록번호: " + bookID);
+        return ("책 제목: " + title + "\n" + "저자: " + author + "\n" + "책 등록번호: " + bookID + "\n");
     }
 
     /**
