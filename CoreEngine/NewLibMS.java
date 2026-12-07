@@ -39,7 +39,7 @@ public class NewLibMS
     public String registerUser(String stID, String name) {
         // 1. 학번 중복 확인
         if (userDB.search(stID) != null) {
-            return "이미 등록된 학번입니다.\n";
+            return "[ 이미 등록된 학번입니다. ]\n";
         }
         // 2. 신규 이용자 객체 생성 및 DB 저장
         User newUser = new User(stID, name);
@@ -82,9 +82,9 @@ public class NewLibMS
         User user = userDB.search(stID);
 
         if (user == null) {
-            return "이용자를 찾을 수 없음!\n";
+            return "[ 이용자를 찾을 수 없음 ]\n";
         } else if (book == null) {
-            return"책을 찾을 수 없음!\n";
+            return"[ 책을 찾을 수 없음 ]\n";
         } else {
             output += book.display() + "\n";
             output += user.display() + "\n";
@@ -94,13 +94,13 @@ public class NewLibMS
         boolean resultUser = user.check();
 
         if ((resultBook == false) && (resultUser == false)) {
-            return output += "해당 책은 대출중! & 이용자는 3권까지만 대출 가능!\n";
+            return output += "[ 대출 중인 책이므로 대출이 불가능합니다. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n";
         } else if ((resultBook == true) && (resultUser == false)) {
-            return output += "책 대출가능! & 이용자는 3권까지만 대출 가능!\n";
+            return output += "[ 책은 대출 가능. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n";
         } else if ((resultBook == false) && (resultUser == true)) {
-            return output += "해당 책은 대출중! & 이용자 대출 가능!\n";
+            return output += "[ 이용자는 대출 가능. 대출 중인 책이므로 대출이 불가능합니다. ]\n";
         } else {
-            output += "책 대출가능! & 이용자 대출 가능!\n";
+            output += "[ 대출 가능 ]\n";
         }
 
         Loan loan = new Loan(user, book);
@@ -131,7 +131,7 @@ public class NewLibMS
         Book book = bookDB.search(bookID);
 
         if (book == null) {
-            return "책을 찾을 수 없음!";
+            return "[ 책을 찾을 수 없습니다. ]\n";
         } else {
             output += book.display();
         }
@@ -139,9 +139,9 @@ public class NewLibMS
         // 2. 반납 가능 여부 확인 및 2차 alt(대출 중 상태 확인)
         boolean resultBook = book.check();
         if (resultBook == true) {
-            return "대출 중이 아닌 책, 책 반납 불가능!\n";
+            return "[ 대출 중인 책이 아니므로 반납이 불가능합니다. ]\n";
         } else {
-            output += "책 반납 가능!\n";
+            output += "[ 책 반납 가능 ]\n";
         }
 
         // 3. Book 객체와 링크된 기존 Loan 객체 조회
