@@ -2,10 +2,10 @@ package FrameGUI;
 import javax.swing.*;
 
 /**
- * MyFrame 클래스의 설명을 작성하세요.
+ * MyFrame 프레임 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320030 권종빈)
+ * @version (2026.12.07)
  */
 public class MyFrame extends JFrame
 {

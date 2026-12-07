@@ -4,7 +4,7 @@ import java.util.*;
  * User 도서관 이용자의 정보를 관리하는 클래스
  *
  * @author (2023320030 권종빈)
- * @version (2026/12/05)
+ * @version (2026.12.07)
  */
 public class User
 {
@@ -15,8 +15,8 @@ public class User
     /**
      * User 클래스의 객체 생성자
      * 
-     * @param stID
-     * @param name
+     * @param stID 학번
+     * @param name 이름
      */
     public User(String stID, String name)
     {
@@ -26,7 +26,7 @@ public class User
     }
 
     /**
-     * getStID - priavte 필드인 학번을 반환하는 메소드
+     * getStID - priavte 필드인 학번을 리턴해주는 메소드
      *
      * @return stID 학번
      */
@@ -36,7 +36,9 @@ public class User
     }
 
     /**
-     * display - 이용자 학번과 이름을 출력하는 메소드
+     * display - 이용자 정보를 리턴해주는 메소드
+     * 
+     * @return 이용자 정보
      */
     public String display()
     {
@@ -44,7 +46,7 @@ public class User
     }
 
     /**
-     * check - 이용자의 대출 가능 여부를 확인하는 메소드
+     * check - 이용자의 대출 가능 여부를 확인하고 결과를 리턴해주는 메소드
      *
      * @return 대출 권수가 3권 미만이면 true, 3권 이상이면 false
      */
@@ -63,5 +65,4 @@ public class User
     {
         this.loanData.remove(loan);
     }
-
 }

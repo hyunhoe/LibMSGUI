@@ -30,7 +30,9 @@ public class Return
     }
 
     /**
-     * display - 반납 정보를 화면에 출력하는 메소드
+     * display - 반납 정보를 리턴해주는 메소드
+     * 
+     * @return 반납 정보
      */
     public String display()
     {

@@ -5,7 +5,7 @@ import java.time.*;
  * Loan 도서 대출 정보를 관리하는 클래스
  *
  * @author (2023320023 이현회)
- * @version (2026.12.05)
+ * @version (2026.12.07)
  */
 public class Loan
 {
@@ -32,7 +32,9 @@ public class Loan
     }
 
     /**
-     * display - 대출 정보를 화면에 출력하는 메소드
+     * display - 대출 정보를 리턴해주는 메소드
+     * 
+     * @return 대출 정보
      */
     public String display()
     {
@@ -40,10 +42,9 @@ public class Loan
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * findUser - 대출 객체와 링크된 이용자 객체를 찾아 리턴해주는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return borrower 링크된 이용자 객체
      */
     public User findUser()
     {
@@ -51,10 +52,7 @@ public class Loan
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * deleteLink - 이용자 객체와 책 객체와의 링크를 삭제하는 메소드
      */
     public void deleteLink()
     {
@@ -63,10 +61,9 @@ public class Loan
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * getLoanDate - 대출일시를 리턴해주는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return loanDate 대출일시
      */
     public LocalDate getLoanDate()
     {

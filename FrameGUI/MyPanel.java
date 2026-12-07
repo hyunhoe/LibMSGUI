@@ -3,10 +3,10 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * MyPanel 클래스의 설명을 작성하세요.
+ * MyPanel 패널 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320023 이현회)
+ * @version (2026.12.07)
  */
 public class MyPanel extends JPanel
 {

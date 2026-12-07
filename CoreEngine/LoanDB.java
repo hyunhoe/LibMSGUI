@@ -5,7 +5,7 @@ import java.util.*;
  * LoanDB 도서 대출 정보를 관리하는 클래스
  *
  * @author (2023320023 이현회)
- * @version (2026.12.05)
+ * @version (2026.12.07)
  */
 public class LoanDB
 {
@@ -30,10 +30,9 @@ public class LoanDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * removeLoan - 대출 객체를 삭제하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param loan 삭제할 대출 객체
      */
     public void removeLoan(Loan loan)
     {

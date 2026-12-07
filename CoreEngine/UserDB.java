@@ -5,7 +5,7 @@ import java.util.*;
  * UserDB 도서관 이용자 데이터베이스 관리하는 클래스
  *
  * @author (2023320030 권종빈)
- * @version (2026.12.05)
+ * @version (2026.12.07)
  */
 public class UserDB
 {

@@ -2,10 +2,10 @@ package CoreEngine;
 import java.util.*;
 
 /**
- * BookDB 책 정보를 저장하는 클래스
+ * BookDB 책 객체들을 저장하고 관리하는 클래스
  *
  * @author (2023320035 윤효준)
- * @version (2026.12.05)
+ * @version (2026.12.07)
  */
 public class BookDB
 {
@@ -58,10 +58,9 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * displayBooksOnLoan - 대출 중인 책을 모두 리턴해주는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return 대출 중인 책 목록
      */
     public String displayBooksOnLoan()
     {
@@ -89,10 +88,9 @@ public class BookDB
     }
     
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * displayBooksForLoan - 대출 가능한 책을 모두 리턴해주는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @return 대출 가능한 책 목록
      */
     public String displayBooksForLoan()
     {
