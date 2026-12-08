@@ -73,16 +73,16 @@ public class BookDB
             boolean resultBook = book.check();
             if(resultBook == false){
                     output += book.display();
-                    output += "\n";
+                    output += "===================" + "\n\n\n";
                     anyBooksOnLoan = true;
             }
         }
         
         if(anyBooksOnLoan == false){
-            return "[ 대출 중인 책이 존재하지 않습니다 ]\n";
+            return "[ 대출 중인 책이 존재하지 않습니다 ]\n\n\n";
         }
         else{
-            output += "[ 대출 중인 책 모두 출력 완료 ]\n";
+            output += "[ 대출 중인 책 모두 출력 완료 ]\n\n\n";
             return output;
         }
     }
@@ -103,16 +103,16 @@ public class BookDB
             boolean resultBook = book.check();
             if(resultBook == true){
                     output += book.display();
-                    output += "\n";
+                    output += "===================" + "\n\n\n";
                     anyBooksForLoan = true;
             }
         }
         
         if(anyBooksForLoan == false){
-            return "[ 대출 가능한 책이 존재하지 않습니다 ]\n";
+            return "[ 대출 가능한 책이 존재하지 않습니다 ]\n\n\n";
         }
         else{
-            output += "[ 대출 가능한 책 모두 출력 완료 ]\n";
+            output += "[ 대출 가능한 책 모두 출력 완료 ]\n\n\n";
             return output;
         }
     }

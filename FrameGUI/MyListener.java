@@ -40,15 +40,15 @@ public class MyListener implements ActionListener
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
                     if(stID.length() == 0 && bookID.length() == 0){
-                        myPanel.myTA.append("학번과 책 등록번호를 입력해주세요.\n");
+                        myPanel.myTA.append("학번과 책 등록번호를 입력해주세요.\n\n\n");
                         break;
                     }
                     else if(stID.length() == 0){
-                        myPanel.myTA.append("학번을 입력해주세요.\n");
+                        myPanel.myTA.append("학번을 입력해주세요.\n\n\n");
                         break;
                     }
                     else if(bookID.length() == 0){
-                        myPanel.myTA.append("책 등록번호를 입력해주세요.\n");
+                        myPanel.myTA.append("책 등록번호를 입력해주세요.\n\n\n");
                         break;
                     }
                     else{
@@ -58,15 +58,15 @@ public class MyListener implements ActionListener
 
                 case 1 : 
                     if(stID.length() == 0 && name.length() == 0){
-                        myPanel.myTA.append("학번과 이름을 입력해주세요.\n");
+                        myPanel.myTA.append("학번과 이름을 입력해주세요.\n\n\n");
                         break;
                     }                  
                     else if(stID.length() == 0){
-                        myPanel.myTA.append("학번을 입력해주세요.\n");
+                        myPanel.myTA.append("학번을 입력해주세요.\n\n\n");
                         break;
                     }
                     else if(name.length() == 0){
-                        myPanel.myTA.append("이름을 입력해주세요.\n");
+                        myPanel.myTA.append("이름을 입력해주세요.\n\n\n");
                         break;
                     }
                     else{
@@ -76,15 +76,15 @@ public class MyListener implements ActionListener
 
                 case 2 :
                     if(title.length() == 0 && author.length() == 0){
-                        myPanel.myTA.append("책 제목과 저자명을 입력해주세요.\n");
+                        myPanel.myTA.append("책 제목과 저자명을 입력해주세요.\n\n\n");
                         break;
                     }
                     else if(title.length() == 0){
-                        myPanel.myTA.append("책 제목을 입력해주세요.\n");
+                        myPanel.myTA.append("책 제목을 입력해주세요.\n\n\n");
                         break;
                     }
                     else if(author.length() == 0){
-                        myPanel.myTA.append("저자명을 입력해주세요.\n");
+                        myPanel.myTA.append("저자명을 입력해주세요.\n\n\n");
                         break;
                     }
                     else{        
@@ -94,7 +94,7 @@ public class MyListener implements ActionListener
 
                 case 3 : 
                     if(bookID.length() == 0){
-                        myPanel.myTA.append("반납할 책 등록번호를 입력해주세요.");
+                        myPanel.myTA.append("반납할 책 등록번호를 입력해주세요.\n\n\n");
                         break;
                     }
                     else{

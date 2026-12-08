@@ -39,12 +39,12 @@ public class NewLibMS
     public String registerUser(String stID, String name) {
         // 1. 학번 중복 확인
         if (userDB.search(stID) != null) {
-            return "[ 이미 등록된 학번입니다. ]\n";
+            return "[ 이미 등록된 학번입니다. ]\n\n\n";
         }
         // 2. 신규 이용자 객체 생성 및 DB 저장
         User newUser = new User(stID, name);
         userDB.save(newUser);
-        return (name + " 이용자가 성공적으로 등록되었습니다.\n");
+        return (name + " 이용자가 성공적으로 등록되었습니다.\n\n\n");
     }
 
     /**
@@ -62,7 +62,7 @@ public class NewLibMS
         // 2. 신규 도서 객체 생성 및 DB 저장
         Book newBook = new Book(title, author, generatedBookID);
         bookDB.save(newBook);
-        return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + ")\n");
+        return ("도서 '" + title + "' 등록이 완료되었습니다. (등록번호: " + generatedBookID + "\n\n\n");
     }
 
     /**
@@ -82,25 +82,25 @@ public class NewLibMS
         User user = userDB.search(stID);
 
         if (user == null) {
-            return "[ 이용자를 찾을 수 없음 ]\n";
+            return "[ 이용자를 찾을 수 없음 ]\n\n";
         } else if (book == null) {
-            return"[ 책을 찾을 수 없음 ]\n";
+            return"[ 책을 찾을 수 없음 ]\n\n";
         } else {
-            output += book.display() + "\n";
-            output += user.display() + "\n";
+            output += book.display() + "\n" + "===================\n";
+            output += user.display() + "\n\n";
         }
 
         boolean resultBook = book.check();
         boolean resultUser = user.check();
 
         if ((resultBook == false) && (resultUser == false)) {
-            return output += "[ 대출 중인 책이므로 대출이 불가능합니다. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n";
+            return output += "[ 대출 중인 책이므로 대출이 불가능합니다. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
         } else if ((resultBook == true) && (resultUser == false)) {
-            return output += "[ 책은 대출 가능. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n";
+            return output += "[ 책은 대출 가능. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
         } else if ((resultBook == false) && (resultUser == true)) {
-            return output += "[ 이용자는 대출 가능. 대출 중인 책이므로 대출이 불가능합니다. ]\n";
+            return output += "[ 이용자는 대출 가능. 대출 중인 책이므로 대출이 불가능합니다. ]\n\n\n";
         } else {
-            output += "[ 대출 가능 ]\n";
+            output += "[ 대출 가능 ]\n\n";
         }
 
         Loan loan = new Loan(user, book);
@@ -110,7 +110,7 @@ public class NewLibMS
         loanDB.save(loan);
 
         output += "현재 총 대출 권수: " + user.loanData.size() + "권" + "\n";
-        output += "===================\n";
+        output += "===================\n\n\n";
 
         return output;
     }
@@ -131,7 +131,7 @@ public class NewLibMS
         Book book = bookDB.search(bookID);
 
         if (book == null) {
-            return "[ 책을 찾을 수 없습니다. ]\n";
+            return "[ 책을 찾을 수 없습니다. ]\n\n\n";
         } else {
             output += book.display();
         }
@@ -139,9 +139,9 @@ public class NewLibMS
         // 2. 반납 가능 여부 확인 및 2차 alt(대출 중 상태 확인)
         boolean resultBook = book.check();
         if (resultBook == true) {
-            return "[ 대출 중인 책이 아니므로 반납이 불가능합니다. ]\n";
+            return "[ 대출 중인 책이 아니므로 반납이 불가능합니다. ]\n\n\n";
         } else {
-            output += "[ 책 반납 가능 ]\n";
+            output += "[ 책 반납 가능 ]\n\n\n";
         }
 
         // 3. Book 객체와 링크된 기존 Loan 객체 조회
@@ -162,7 +162,7 @@ public class NewLibMS
         output += "\n=== 반납 확인증 ===\n";
         output += returnRecord.display();
         output += "현재 총 대출 권수: " + user.loanData.size() + "권\n";
-        output += "===================\n";
+        output += "===================\n\n\n";
         // 11. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);       
 
