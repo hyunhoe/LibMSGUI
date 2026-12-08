@@ -101,7 +101,7 @@ public class BookDB
         while(it.hasNext()){
             Book book = it.next();
             boolean resultBook = book.check();
-            if(resultBook == false){
+            if(resultBook == true){
                     output += book.display();
                     output += "\n";
                     anyBooksForLoan = true;
