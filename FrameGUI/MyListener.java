@@ -39,12 +39,22 @@ public class MyListener implements ActionListener
 
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
-                    if(stID == "" || bookID == ""){
-                        myPanel.myTA.append("학번 또는 책 등록번호를 입력해주세요.\n");
+                    if(stID.length() == 0 && bookID.length() == 0){
+                        myPanel.myTA.append("학번과 책 등록번호를 입력해주세요.\n");
                         break;
                     }
-                    myPanel.myTA.append(newLibMS.borrowBook(stID, bookID));
-                    break;
+                    else if(stID.length() == 0){
+                        myPanel.myTA.append("학번을 입력해주세요.\n");
+                        break;
+                    }
+                    else if(bookID.length() == 0){
+                        myPanel.myTA.append("책 등록번호를 입력해주세요.\n");
+                        break;
+                    }
+                    else{
+                        myPanel.myTA.append(newLibMS.borrowBook(stID, bookID));
+                        break;
+                    }
 
                 case 1 : 
                     if(stID.length() == 0 && name.length() == 0){
@@ -63,23 +73,35 @@ public class MyListener implements ActionListener
                         myPanel.myTA.append(newLibMS.registerUser(stID, name));
                         break;
                     }
-                
+
                 case 2 :
-                    if(title == "" || author == ""){
-                        System.out.println("책 제목 또는 저자명을 입력해주세요.");
+                    if(title.length() == 0 && author.length() == 0){
+                        myPanel.myTA.append("책 제목과 저자명을 입력해주세요.\n");
                         break;
                     }
-                    myPanel.myTA.append(newLibMS.registerBook(title, author));
-                    break;
+                    else if(title.length() == 0){
+                        myPanel.myTA.append("책 제목을 입력해주세요.\n");
+                        break;
+                    }
+                    else if(author.length() == 0){
+                        myPanel.myTA.append("저자명을 입력해주세요.\n");
+                        break;
+                    }
+                    else{        
+                        myPanel.myTA.append(newLibMS.registerBook(title, author));
+                        break;
+                    }
 
                 case 3 : 
-                    if(bookID == ""){
-                        System.out.println("반납할 책 등록번호를 입력해주세요.");
+                    if(bookID.length() == 0){
+                        myPanel.myTA.append("반납할 책 등록번호를 입력해주세요.");
                         break;
                     }
-                    myPanel.myTA.append(newLibMS.returnBook(bookID));
-                    break;
-
+                    else{
+                        myPanel.myTA.append(newLibMS.returnBook(bookID));
+                        break;
+                    }
+                    
                 case 4 :
                     myPanel.myTA.append(newLibMS.displayBooksOnLoan());
                     break;
