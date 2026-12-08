@@ -20,7 +20,7 @@ public class NewLibMS
      */  
     public NewLibMS()
     {
-        this.name = "NewLibMS System";
+        this.name = "SM도서관";
         this.userDB = new UserDB();
         this.bookDB = new BookDB();
         this.loanDB = new LoanDB();
