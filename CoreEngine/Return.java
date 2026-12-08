@@ -13,7 +13,7 @@ public class Return
     private LocalDate returnDate;           //책 반납 날짜
     private String stID;                    //이용자의 학번
     private String bookID;                  //책 등록번호
-
+    
     /**
      * Return 클래스의 객체 생성자
      * 
@@ -36,6 +36,6 @@ public class Return
      */
     public String display()
     {
-        return ("대출일시: " + loanDate + "\n반납일시: " + returnDate + "\n학번: " + stID + "\n책ID: " + bookID) + "\n";                 //책 등록번호 출력
+        return ("대출일시: " + loanDate + "\n반납일시: " + returnDate) + "\n";                 //책 등록번호 출력
     }
 }

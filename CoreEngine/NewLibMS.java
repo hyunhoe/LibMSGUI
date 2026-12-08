@@ -105,13 +105,12 @@ public class NewLibMS
 
         Loan loan = new Loan(user, book);
 
-        output += "\n=== 대출 확인증 ===\n";
+        output += "\n=== [ 대출 정보 ] ===\n";
         output += loan.display();
+        output += "====================\n\n\n";
+
         loanDB.save(loan);
-
-        output += "현재 총 대출 권수: " + user.loanData.size() + "권" + "\n";
-        output += "===================\n\n\n";
-
+        
         return output;
     }
 
@@ -159,9 +158,10 @@ public class NewLibMS
         // 9. 반납 기록(Return) 객체 생성
         Return returnRecord = new Return(temporaryLoan.getLoanDate(), user.getStID(), bookID);
         // 10. 반납 확인증(반납 정보) 및 잔여 대출 권수 출력
-        output += "\n=== 반납 확인증 ===\n";
+        output += "\n==== 반납정보 ====\n";
+        output += user.display();
+        output += book.display();
         output += returnRecord.display();
-        output += "현재 총 대출 권수: " + user.loanData.size() + "권\n";
         output += "===================\n\n\n";
         // 11. 반납 기록을 ReturnDB에 저장
         returnDB.save(returnRecord);       
