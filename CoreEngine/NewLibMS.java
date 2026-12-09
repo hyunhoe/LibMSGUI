@@ -82,10 +82,10 @@ public class NewLibMS
         User user = userDB.search(stID);
 
         if(user == null){
-            return "[ 이용자를 찾을 수 없음 ]\n\n";
+            return "[ 이용자를 찾을 수 없습니다. ]\n\n";
         }
         else if(book == null){
-            return"[ 책을 찾을 수 없음 ]\n\n";
+            return"[ 책을 찾을 수 없습니다. ]\n\n";
         }
         else{
             output += book.display() + "\n" + "===================\n";
@@ -99,10 +99,10 @@ public class NewLibMS
             return output += "[ 대출 중인 책이므로 대출이 불가능합니다. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
         }
         else if((resultBook == true) && (resultUser == false)) {
-            return output += "[ 책은 대출 가능. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
+            return output += "[ 책은 대출 가능하지만 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
         }
         else if((resultBook == false) && (resultUser == true)) {
-            return output += "[ 이용자는 대출 가능. 대출 중인 책이므로 대출이 불가능합니다. ]\n\n\n";
+            return output += "[ 이용자는 대출 가능하지만 대출 중인 책이므로 대출이 불가능합니다. ]\n\n\n";
         }
         else{
             output += "[ 대출 가능 ]\n\n";
