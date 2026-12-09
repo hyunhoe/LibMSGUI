@@ -10,11 +10,11 @@ import java.awt.*;
  */
 public class MyPanel extends JPanel
 {
-    protected JTextField myStID;
-    protected JTextField myName;
-    protected JTextField myBookID;
-    protected JTextField myTitle;
-    protected JTextField myAuthor;
+    protected JTextField myStIDTF;
+    protected JTextField myNameTF;
+    protected JTextField myBookIDTF;
+    protected JTextField myTitleTF;
+    protected JTextField myAuthorTF;
     protected JComboBox<String> myCB;
     protected JButton run;
     protected JButton clear;
@@ -31,25 +31,25 @@ public class MyPanel extends JPanel
         
         JPanel top = new JPanel(new GridLayout(7, 2, 5, 5));
         
-        myStID = new JTextField(20);
+        myStIDTF = new JTextField(20);
         top.add(new JLabel("이용자 학번 : "));
-        top.add(myStID);
+        top.add(myStIDTF);
         
-        myName = new JTextField(20);
+        myNameTF = new JTextField(20);
         top.add(new JLabel("이용자 이름 : "));
-        top.add(myName);
+        top.add(myNameTF);
         
-        myBookID = new JTextField(20);
+        myBookIDTF = new JTextField(20);
         top.add(new JLabel("책 등록번호 : "));
-        top.add(myBookID);
+        top.add(myBookIDTF);
         
-        myTitle = new JTextField(20);
+        myTitleTF = new JTextField(20);
         top.add(new JLabel("책 제목 : "));
-        top.add(myTitle);
+        top.add(myTitleTF);
         
-        myAuthor = new JTextField(20);
+        myAuthorTF = new JTextField(20);
         top.add(new JLabel("책 저자 : "));
-        top.add(myAuthor);
+        top.add(myAuthorTF);
         
         String[] items = {"대출", "이용자 등록", "책 등록", "반납", "대출 중인 책 출력", "대출 가능한 책 출력"};
         

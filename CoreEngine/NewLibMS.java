@@ -38,7 +38,7 @@ public class NewLibMS
      */
     public String registerUser(String stID, String name) {
         // 1. 학번 중복 확인
-        if (userDB.search(stID) != null) {
+        if(userDB.search(stID) != null){
             return "[ 이미 등록된 학번입니다. ]\n\n\n";
         }
         // 2. 신규 이용자 객체 생성 및 DB 저장
@@ -81,11 +81,16 @@ public class NewLibMS
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
 
-        if (user == null) {
+        if(user == null && book == null){
+            return "[ 이용자와 책을 찾을 수 없음 ]\n\n";
+        }
+        else if(user == null){
             return "[ 이용자를 찾을 수 없음 ]\n\n";
-        } else if (book == null) {
+        }
+        else if(book == null){
             return"[ 책을 찾을 수 없음 ]\n\n";
-        } else {
+        }
+        else{
             output += book.display() + "\n" + "===================\n";
             output += user.display() + "\n\n";
         }
@@ -93,13 +98,16 @@ public class NewLibMS
         boolean resultBook = book.check();
         boolean resultUser = user.check();
 
-        if ((resultBook == false) && (resultUser == false)) {
+        if((resultBook == false) && (resultUser == false)){
             return output += "[ 대출 중인 책이므로 대출이 불가능합니다. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
-        } else if ((resultBook == true) && (resultUser == false)) {
+        }
+        else if((resultBook == true) && (resultUser == false)) {
             return output += "[ 책은 대출 가능. 이용자는 3권까지만 대출 가능하므로 대출이 불가능합니다. ]\n\n\n";
-        } else if ((resultBook == false) && (resultUser == true)) {
+        }
+        else if((resultBook == false) && (resultUser == true)) {
             return output += "[ 이용자는 대출 가능. 대출 중인 책이므로 대출이 불가능합니다. ]\n\n\n";
-        } else {
+        }
+        else{
             output += "[ 대출 가능 ]\n\n";
         }
 
@@ -129,17 +137,19 @@ public class NewLibMS
         // 1. 책 검색 및 1차 alt(존재 여부 확인)
         Book book = bookDB.search(bookID);
 
-        if (book == null) {
+        if(book == null){
             return "[ 책을 찾을 수 없습니다. ]\n\n\n";
-        } else {
+        }
+        else{
             output += book.display();
         }
 
         // 2. 반납 가능 여부 확인 및 2차 alt(대출 중 상태 확인)
         boolean resultBook = book.check();
-        if (resultBook == true) {
+        if(resultBook == true){
             return "[ 대출 중인 책이 아니므로 반납이 불가능합니다. ]\n\n\n";
-        } else {
+        }
+        else{
             output += "[ 책 반납 가능 ]\n\n\n";
         }
 

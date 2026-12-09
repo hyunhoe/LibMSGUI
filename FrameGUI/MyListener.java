@@ -31,11 +31,11 @@ public class MyListener implements ActionListener
     public void actionPerformed(ActionEvent e)
     {
         if(e.getSource() == myPanel.run){
-            String stID = myPanel.myStID.getText();
-            String name = myPanel.myName.getText();
-            String bookID = myPanel.myBookID.getText();
-            String title = myPanel.myTitle.getText();
-            String author = myPanel.myAuthor.getText();
+            String stID = myPanel.myStIDTF.getText();
+            String name = myPanel.myNameTF.getText();
+            String bookID = myPanel.myBookIDTF.getText();
+            String title = myPanel.myTitleTF.getText();
+            String author = myPanel.myAuthorTF.getText();
 
             switch(myPanel.myCB.getSelectedIndex()){
                 case 0 :
