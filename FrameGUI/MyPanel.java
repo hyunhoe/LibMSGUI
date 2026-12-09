@@ -54,7 +54,7 @@ public class MyPanel extends JPanel
         String[] items = {"대출", "이용자 등록", "책 등록", "반납", "대출 중인 책 출력", "대출 가능한 책 출력"};
         
         myCB = new JComboBox<String>(items);
-        top.add(new JLabel("선택"));
+        top.add(new JLabel("선택 : "));
         top.add(myCB);
         
         run = new JButton("실행");
