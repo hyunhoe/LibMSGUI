@@ -81,10 +81,7 @@ public class NewLibMS
         Book book = bookDB.search(bookID);
         User user = userDB.search(stID);
 
-        if(user == null && book == null){
-            return "[ 이용자와 책을 찾을 수 없음 ]\n\n";
-        }
-        else if(user == null){
+        if(user == null){
             return "[ 이용자를 찾을 수 없음 ]\n\n";
         }
         else if(book == null){
