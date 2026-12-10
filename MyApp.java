@@ -3,8 +3,8 @@ import FrameGUI.*;
 /**
  * MyApp 프로그램 실행 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2023320035 윤효준)
+ * @version (2026.12.10)
  */
 public class MyApp
 {
